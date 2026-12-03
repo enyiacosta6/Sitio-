@@ -1,0 +1,586 @@
+:root {
+  --rojo:          #C1121F;
+  --rojo-oscuro:   #8B0D16;
+  --amarillo:      #FFC300;
+  --negro:         #000000;
+  --blanco:        #FFFFFF;
+  --gris:          #555;
+
+  /* Variables dinámicas para el cambio de tema */
+  --bg-pagina:     #FFFFFF;
+  --texto-pagina:  #000000;
+  --bg-tarjeta:    #FFFFFF;
+  --bg-sucursal:   #FFF5F5;
+  --sombra-card:   rgba(0, 0, 0, 0.08);
+  
+}
+
+:root:has(#dark-mode-toggle:checked) {
+  --bg-pagina:     #121212;
+  --texto-pagina:  #F2F2F2;
+  --bg-tarjeta:    #1E1E1E;
+  --bg-sucursal:   #1F1616;
+  --sombra-card:   rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Garamond;
+  background-color: var(--bg-pagina);
+  color: var(--texto-pagina);
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Menú lateral izquierdo (Escritorio) tipo sanduis */
+.menu-toggle {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 1100;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: transparent;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: var(--amarillo);
+  border-radius: 2px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 70px 15px 30px 15px;
+  background-color: var(--negro);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  z-index: 1000;
+  box-shadow: 2px 0px 10px rgba(212, 212, 212, 0.1);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+header.activo {
+  transform: translateX(0);
+}
+
+.logo-marca {
+  color: #981212 !important;
+  font-weight: bold;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 25px;
+}
+
+nav a {
+  color: var(--amarillo) !important;
+  text-decoration: none;
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: background 0.3s, color 0.3s;
+}
+
+/*no te copies es mio*/
+nav a:hover {
+  color: var(--amarillo);
+}
+
+/* Desplaza el contenido principal a la derecha */
+main {
+  margin-left: 0;
+  width: 100%;
+  padding-top: 0;
+}
+
+ #inicio {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9; /* Cambia esto a la proporción real de la foto */
+  min-height: auto; /* Quitamos el 100vh que la hacía gigante y al profe no le gusto*/
+  display: flex;
+  margin: 0;
+  padding: 0; /* Quitamos padding horizontal para que no haya margen a los lados */
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: linear-gradient(rgba(0, 0, 0, 0.475), rgba(0, 0, 0, 0.0)), url("img/Whats-App-Image-2026-11-03-at-6-57-02-PM.jpg"); /* mantén tu ruta exacta */
+  background-size: 100% 100%; /* Ocupa todo el ancho y el alto exacto de la caja sin recortar */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* SECCIONES */
+section {
+  padding: 40px 20px;
+  max-width: 1400px;
+  width: 95%;
+  margin: 0 auto;
+}
+
+section h2 {
+  color: var(--rojo);
+  border-bottom: 3px solid var(--amarillo);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+section h3 {
+  color: var(--rojo-oscuro);
+  font-size: 18px;
+  margin-top: 22px;
+  margin-bottom: 6px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+/*esto es para la foto de la historia de negocio*/
+.profile img {
+  width: 300px;
+  max-width: 700px;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.wrapper {
+  padding: 15px;
+  display: flex;
+  flex-wrap: wrap; /*para la siguiente linea si no hay espacio*/
+  align-items: center;
+  justify-content: space-around;
+  gap: 5rem;
+  text-align: center;
+}
+
+.intro {
+  flex: 1;
+}
+/*termina lo de la historia*/
+
+/*mision y vision*/
+.contenedor-texto {
+  display: flex;
+  text-align: center;
+}
+
+.contenedor-texto p {
+  padding: 15px;
+}
+
+/*platillos en parrilla*/
+.parrilla-menu {
+  max-width: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /*tamaño de la imagen y qe bjen cuando no haya espacio*/
+  gap: 20px;
+  align-items: stretch;
+}
+
+/*para cada foto*/
+.tarjeta-plato {
+  background-color: var(--bg-tarjeta);
+  border-radius: 10px;
+  overflow: hidden;
+  border-bottom: 4px solid var(--rojo);
+  box-shadow: 0 4px 10px var(--sombra-card);
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.35s ease;
+}
+
+.tarjeta-foto {
+  width: 100%;
+  height: 230px;
+  background-color: #f5f5f5;
+  overflow: hidden; /*sirve para aumento y que se quede en el marco*/
+}
+
+.tarjeta-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+/*lo del cursor de aumento*/
+.tarjeta-plato:hover .tarjeta-foto img {
+  transform: scale(1.08);
+}
+
+/*info debajo de la imagen*/
+.tarjeta-cuerpo {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tarjeta-cuerpo h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  color: var(--rojo-oscuro);
+  font-size: 18px;
+}
+
+.tarjeta-cuerpo .descripcion {
+  font-size: 14px;
+  color: var(--texto-pagina);
+  margin-bottom: 10px;
+  flex: 1;
+}
+
+.tarjeta-cuerpo .precio {
+  display: inline-block;
+  align-self: flex-start;
+  color: var(--rojo);
+  font-weight: bold;
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.tarjeta-plato:hover .tarjeta-cuerpo .precio {
+  transform: scale(1.12);
+  color: var(--rojo-oscuro);
+}
+
+/*para cel*/
+@media screen and (max-width: 800px) {
+  .parrilla-menu {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tarjeta-plato {
+    width: 100%;
+  }
+
+  .tarjeta-foto {
+    height: 240px;
+
+  }
+
+  .tarjeta-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .tarjeta-cuerpo .descripcion {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/*la parte de lo que los distingue abajo de platillos*/
+.contenedor {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  font-size: 32px;
+  line-height: 50px;
+  overflow: hidden;
+  margin-top: 40px; /*a sepacion de PLATILLOS para que no se vea tan pegado*/
+  margin-bottom: 12px;
+}
+
+.contenedor ul,
+.contenedorh3 {
+  margin: 0;
+  padding-left: 10px;
+}
+
+.contenedor h3 {
+  color: var(--texto-pagina);
+  letter-spacing: 2px;
+  font-size: inherit;
+  line-height: 50px;
+}
+
+.contenedor ul {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  animation: movimiento 5s infinite;
+}
+
+.contenedor ul li {
+  background-image: linear-gradient(90deg, #8B0D16, #FFC300);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 5px;
+  letter-spacing: 1px;
+}
+
+@keyframes movimiento {
+  0% { margin-top: 0; }
+  20% { margin-top: 0; }
+  25% { margin-top: -40px; }
+  50% { margin-top: -40px; }
+  55% { margin-top: -80px; }
+  80% { margin-top: -80px; }
+  85% { margin-top: -40px; }
+  95% { margin-top: -40px; }
+  100% { margin-top: 0px; }
+}
+
+.sucursal {
+  background-color: var(--bg-sucursal);
+  border-left: 5px solid var(--amarillo);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  transition: background-color 0.35s ease;
+}
+
+.sucursal strong {
+  color: var(--rojo);
+}
+
+/*redes sociales whatsapp*/
+svg {
+  position: fixed;
+  bottom: 30px; /* esto es para que este abjo*/
+  right: 30px; /* eso es para que este a la derecha*/
+  transition: .3s ease;
+}
+
+svg:hover {
+  transform: translateY(-6px);
+}
+
+.logo-im i {
+  color: #e1306c;
+}
+
+.logo-fa i {
+  color: #1877f2;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+  max-width: 100%;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto-pagina);
+  border: 1px solid var(--amarillo);
+  border-radius: 4px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+  background: var(--bg-tarjeta);
+  color: var(--texto-pagina);
+}
+
+.cuadro-formulario {
+  border: 2px solid var(--rojo);
+  border-radius: 10px;
+  padding: 20px;
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-pagina);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.cuadro-formulario legend {
+  color: var(--rojo-oscuro);
+  font-weight: bold;
+  padding: 0 10px;
+  font-size: 1.05rem;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--rojo);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #31b17c;
+}
+
+/*pie de pagina*/
+.pie-pagina {
+  width: 100%;
+  background-color: var(--negro);
+}
+
+.pie-pagina .grupo-1 {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 50px;
+  padding: 45px 0px;
+}
+
+.pie-pagina .grupo-1 .box figure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pie-pagina .grupo-1 .box figure img {
+  width: 150px;
+}
+
+.pie-pagina .grupo-1 .box h2 {
+  color: var(--blanco);
+  margin-bottom: 25px;
+  font-size: 20px;
+}
+
+.pie-pagina .grupo-1 .box p {
+  color: #efefef;
+  margin-bottom: 10px;
+}
+
+.pie-pagina .grupo-1 .red-social a {
+  display: inline-block;
+  text-decoration: none; /*es para que no se vea la linea de los iconos*/
+  width: 45px;
+  height: 45px;
+  line-height: 45px;
+  color: var(--blanco);
+  margin-right: 10px;
+  background-color: var(--rojo-oscuro);
+  text-align: center;
+  transition: all 300ms ease;
+}
+
+.pie-pagina .grupo-1 .red-social a:hover {
+  color: var(--amarillo);
+}
+
+.pie-pagina .grupo-2 {
+  background-color: #660000;
+  padding: 15px 10px;
+  text-align: center;
+  color: var(--blanco);
+}
+
+/* Botón interactivo de Modo Oscuro en la cabecera */
+.btn-modo-oscuro {
+  margin-top: auto;
+  width: 100%;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #161616;
+  color: var(--amarillo);
+  border: 1px solid rgba(255, 195, 0, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+/* Efecto de iluminación suave al pasar por encima */
+.btn-modo-oscuro:hover {
+  background-color: rgba(255, 195, 0, 0.14);
+  border-color: var(--amarillo);
+  color: #FFE066;
+  box-shadow: 0 0 14px rgba(255, 195, 0, 0.45), inset 0 0 8px rgba(255, 195, 0, 0.2);
+  text-shadow: 0 0 8px rgba(255, 195, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-modo-oscuro:active {
+  transform: scale(0.97);
+}
+
+.btn-modo-oscuro i {
+  font-size: 20px;
+  transition: transform 0.4s ease;
+}
+
+.btn-modo-oscuro:hover i {
+  transform: rotate(20deg);
+}
+
+/* Alternar ícono y texto automáticamente al activar */
+.btn-modo-oscuro .icono-sol {
+  display: none;
+}
+
+#dark-mode-toggle:checked ~ header .btn-modo-oscuro .icono-luna {
+  display: none;
+}
+
+#dark-mode-toggle:checked ~ header .btn-modo-oscuro .icono-sol {
+  display: inline-block;
+}
+
+#dark-mode-toggle:checked ~ header .btn-modo-oscuro .texto-tema {
+  font-size: 0;
+}
+
+#dark-mode-toggle:checked ~ header .btn-modo-oscuro .texto-tema::after {
+  content: "Modo Claro";
+  font-size: 16px;
+}

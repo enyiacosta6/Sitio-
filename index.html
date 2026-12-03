@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KF Burger | Comida Rápida 1</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Checkbox oculto que controla el modo oscuro en CSS puro -->
+  <input type="checkbox" id="dark-mode-toggle" hidden>
+
+  <!--boton de tres rallilas-->
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir o Cerrar Menú">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <header id="sidebar">
+    <a href="#" class="logo-marca"></a>
+    <div>
+      <img src="img/LOGO KF BURGER.png" alt="Logo KF Burger" width="120" height="120">
+    </div>     
+    <nav id="navMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#historia">Historia</a>
+      <a href="#platillos">Carta</a>
+      <a href="#sucursales">Sucursales</a>
+      <a href="https://docs.google.com/document/d/16WhlBOE-nmh6IbVlNE4qYxQ_7_8Q-uCd/edit?usp=drive_link&ouid=101027284941635087667&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-manual">Manual De Usuario</a>
+    </nav>
+
+    <!-- Botón interactivo de Modo Oscuro en la cabecera -->
+    <label for="dark-mode-toggle" class="btn-modo-oscuro" title="Cambiar tema">
+      <i class='bx bx-moon icono-luna'></i>
+      <i class='bx bx-sun icono-sol'></i>
+      <span class="texto-tema">Modo Oscuro</span>
+    </label>
+  </header>
+
+  <main>
+    <!-- SECCIÓN DE INICIO -->
+     <section id="inicio">
+       
+     </section>
+
+     <!--seccion historia mision y vision-->
+    <section id="historia">
+      <div class="wrapper">
+        <div class="profile">
+          <img src="img/IMG-20261130-WA0044.jpg" alt="foto">
+        </div>
+        <div class="intro">
+          <h2>Nuestra Historia</h2>
+          <p>
+            KF Burger nació en el 2021 en medio de la pandemia, cuando salir a comer se volvió
+            complicado para todos. En lugar de quedarnos quietos, vimos ahí una
+            oportunidad: ofrecer comida rápida rica y accesible, en un momento en el
+            que el país pedía justamente eso.
+            Empezamos con los perros calientes como pilar del negocio, y con el tiempo
+            el Club House se ganó su propio lugar entre los clientes. Hoy seguimos
+            creciendo con la misma idea del primer día: buen sabor, buen precio y
+            atención de verdad.
+          </p>
+        </div>
+      </div>
+
+      <div class="contenedor-texto">
+        <div>
+          <h3>Misión</h3>
+          <p>
+            Brindar una atencion cercana y de calidad mientras consolidamos la marca y crecemos como empresa,
+            ampliando nuestra carta con mas platos para seguir conectando con los que nos eligen.
+          </p> 
+        </div>
+
+        <div>
+          <h3>Vision</h3>
+          <p>
+            Pocisionarnos como una marca referente y solida, abriendo nuevas sucursales a mediono plazo y alcanzarlo,
+            mas adelante, un local propio que nos brinde independencia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="platillos">
+      <h2>Nuestro Menú</h2>
+      <!-- Fila 1: Perro Caliente -->
+      <h2>Perros Calientes</h2>
+      <div class="parrilla-menu">
+        <!--tarjeta 1-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="img/pequeño.jpg" alt="Perro Caliente">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Perro Caliente pequeño</h3>
+            <p class="descripcion">Nuestro plato más vendido, por su precio accesible y su sabor de casa.</p>
+            <p class="precio">1.5$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 2-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="img/mediano.jpg" alt="Perro Caliente">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Perro Caliente mediano</h3>
+            <p class="descripcion">Mediano y sabroso: el tamaño justo con sabor casero.</p>
+            <p class="precio">2$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 3-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="img/grande.jpg" alt="Perro Caliente">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Perro Caliente Grande</h3>
+            <p class="descripcion">Grande, Sabroso y con sabor a casa. Full QUESO Amarillo</p>
+            <p class="precio">2.5$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 4-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="img/especial.jpg" alt="Perro Caliente">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Perro Caliente Especial</h3>
+            <p class="descripcion">El REY de los perros por su sabor unico.</p>
+            <p class="precio">2,8$</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila 2: Hamburguesa-->
+      <h2>Hamburguesa</h2>
+      <div class="parrilla-menu">
+        <!--tarjeta 1-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="img/triple.jpeg" alt="Hamburguesa">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Hamburguesa triple carne</h3>
+            <p class="descripcion">Nuestra triple carne estrella. Demasiado grande para una primera cita, pero perfecta para quienes saben lo que quieren y no le tienen miedo al éxito (ni a la cuenta).</p>
+            <p class="precio">5$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 2-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2Vho7CuWXPdnbeDGs0Pvr-yerIWuI46GtMcBrY6Ll65cOQjtJOYu1I0yi&s=10" alt="Hamburguesa">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Hamburguesa De Pollo</h3>
+            <p class="descripcion">Pollo jugoso y casero: bien sazonado, sabroso y con el gusto de siempre de la casa</p>
+            <p class="precio">4$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 3-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg3EL03e3DHmSBcNyHY9Krq6xPfiDtWvaRmE7IDZWEig&s=10" alt="Hamburguesa">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Hamburguesa Simple</h3>
+            <p class="descripcion">Clásica y casera: sabor de siempre, bien resuelta y perfecta para cualquier antojo</p>
+            <p class="precio">3$</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila 3: Especialidades-->
+      <h2>Especialidades De La Casa</h2>
+      <div class="parrilla-menu">
+        <!--tarjeta 1-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5zZtJ8heEGdm_PMSBsd3iyVhihgnA-DKvWzL7sevmFDx-2-EMUYRMb2tY&s=10" alt="Club House">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Club House</h3>
+            <p class="descripcion">La opción favorita para compartir: alcanza para varias personas.</p>
+            <p class="precio">5$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 2-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto"> 
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW_kQUQcMQKqqlHuILJCwIeqNAaCwyZZFIyDM6cTLTFYatVBkrZXO4b5A&s=10" alt="Tiras de pollo">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Tiras de pollo</h3>
+            <p class="descripcion">Pensadas para los más pequeños de la casa</p>
+            <p class="precio">3$</p>
+          </div>
+        </article>
+
+        <!--tarjeta 3-->
+        <article class="tarjeta-plato">
+          <div class="tarjeta-foto"> 
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg6MeBwYcl8BoCD2Ip-PMNwDLSeUbnmFoObUxHKBveJA&s=10" alt="Pepito">
+          </div>
+          <div class="tarjeta-cuerpo">
+            <h3>Pepito</h3>
+            <p class="descripcion">Sabroso hasta el último bocado: bien cargado y con ese toque casero que encanta.</p>
+            <p class="precio">3$</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="contenedor">
+        <h2>Lo que nos </h2>
+        <ul>
+          <li>IDENTIFICA</li>
+          <li>DISTINGUE</li>
+          <li>DIFERENCIA</li>
+        </ul>
+      </div>
+      <h4>
+        Nuestras salsas son de receta propia, hechas en casa, y las carnes llevan
+        un aliño y marinado exclusivos que les dan ese sabor que no se encuentra
+        en otro lado.
+      </h4>
+      <h4>
+        Trabajamos con proveedores locales para el pan del día, y cuidamos la
+        presentación de cada plato antes de que llegue a tu mesa.
+      </h4>
+    </section>
+
+    <section id="sucursales">
+      <h2>Nuestras Sucursales</h2>
+
+      <div class="sucursal">
+        <strong>Barrio Unión</strong>
+        <p>Calle 17 con Carrera 6, en la esquina.</p>
+      </div>
+
+      <div class="sucursal">
+        <strong>El Trompillo</strong>
+        <p>Parte baja, Sector La Redoma, calle principal.</p>
+      </div>
+
+      <div class="sucursal">
+        <strong>Urbanización La Ruesga</strong>
+        <p>Punto de atención en la urbanización.</p>
+      </div>
+    </section>
+
+    <a href="https://wa.me/584145658683" target="_blank">
+      <svg fill="none" viewBox="0 0 360 362" width="40" height="40"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></svg>
+    </a>
+
+    <section id="Formulario" style="margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto;">
+      <h2>Formulario</h2>
+      <div id="contenedor-opiniones">
+        <form>
+          <fieldset class="cuadro-formulario"> 
+            <legend>Tu Opinion</legend>
+            <label for="id-nombre">Tu nombre:</label><br>
+            <input type="text" id="id-nombre" placeholder="Escribe tu nombre"><br><br>
+
+            <label for="id-correo">Tu correo:</label><br>
+            <input type="email" id="id-correo" placeholder="nombre@correo.com"><br><br>
+
+            <label for="comentario" style="display:block; margin-top:10px;">Comentario:</label>
+            <textarea id="comentario" name="comentario" rows="5" required style="width: 100%; padding: 8px; box-sizing: border-box;"></textarea> 
+
+            <label>¿Eres...?</label><br>
+            <input type="radio" name="tipo"> Hombre
+            <input type="radio" name="tipo"> Mujer
+            <input type="radio" name="tipo"> Otro<br><br>
+
+            <label>Fecha de tu visita:</label><br>
+            <input type="date"><br><br>
+
+            <button type="submit">Enviar</button>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <section>
+    <a href="https://docs.google.com/document/d/16WhlBOE-nmh6IbVlNE4qYxQ_7_8Q-uCd/edit?usp=drive_link&ouid=101027284941635087667&rtpof=true&sd=true" target="_blank"> </a>
+  </section>
+
+  <!--pie de pagina-->
+  <footer class="pie-pagina">
+    <div class="grupo-1">
+      <!--primer box-->
+      <div class="box">
+        <figure>
+          <a href="#">
+            <img src="img/LOGO KF BURGER.png" alt="Logo KF Burger">
+          </a>
+        </figure>
+      </div>
+      <!--segundo-->
+      <div class="box">
+        <h2>SOBRE NOSOTROS</h2>
+        <p>Sabemos que cuando tienes antojo de una buena hamburguesa, no te conformas con cualquiera.
+           En KF Burger cuidamos cada detalle: desde el pan suave y tostado hasta esa combinación 
+           perfecta de sabores que te hace querer repetir.</p>
+      </div>
+      <!--tercero redes sociales-->
+      <div class="box">
+        <h2>SIGUENOS</h2>
+        <p>
+          Haz tu pedido y escríbenos por Whatsapp, con gusto te atenderemo. 
+          te ayudamos.
+        </p>
+        <div class="red-social">
+          <a href="#" class="bx bxl-facebook"></a>
+          <a href="#" class="bx bxl-instagram"></a>
+          <a href="#" class="bx bxl-whatsapp"></a>
+        </div>
+      </div>
+    </div>
+    <div class="grupo-2">
+      <small>&copy; 2026 <b>KF Burger</b> - Todo los Derechos Recervados.</small>
+    </div>
+  </footer>
+</body>
+</html>
